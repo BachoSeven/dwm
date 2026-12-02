@@ -75,11 +75,11 @@ typedef struct {
 } Sp;
 const char *spcmd1[] = {TERMINAL, "-n", "spterm", "-g", "120x30", NULL };
 const char *spcmd2[] = {TERMINAL, "-n", "spcalc", "-f", "monospace:size=16", "-g", "50x20", "-e", "bc", "-lq", NULL };
-const char *spcmd3[] = {TERMINAL, "-n", "spbm", "-g", "140x40", "-e", "bm", "popup", NULL };
+const char *spcmd3[] = {TERMINAL, "-n", "spbm", "-g", "130x40", "-e", "bm", "popup", NULL };
 const char *spcmd4[] = {TERMINAL, "-n", "spkp", "-g", "120x40", "-e", "keepassxc", NULL };
-const char *spcmd5[] = {TERMINAL, "-n", "sphist", "-g", "140x40", "-e", "hi", "popup", NULL };
+const char *spcmd5[] = {TERMINAL, "-n", "sphist", "-g", "130x40", "-e", "hi", "popup", NULL };
 const char *spcmd6[] = {TERMINAL, "-n", "spvpn", "-g", "120x30", "-e", "/home/fra/.local/bin/xdg/unipi-vpn", NULL };
-const char *spcmd7[] = {TERMINAL, "-n", "spjf", "-g", "140x40", "-e", "jellyfin-tui", NULL };
+const char *spcmd7[] = {TERMINAL, "-n", "spjf", "-g", "120x30", "-e", "jellyfin-tui", NULL };
 static Sp scratchpads[] = {
 	/* name          cmd  */
 	{"spterm",      spcmd1},
@@ -278,7 +278,7 @@ static Key keys[] = {
 	{ MODKEY,			XK_w,		spawn,		SHCMD("vieb") },
 	{ MODKEY,			XK_n,		spawn,		SHCMD("chromium") },
 	{ MODKEY|ShiftMask,		XK_w,		spawn,		SHCMD("killall -q nmtui-connect || st -e nmtui-connect") },
-	{ MODKEY,			XK_e,		spawn,		SHCMD(TERMINAL " -e zsh -ic 'mail-tui; exit'; kill -46 $(pidof dwmblocks)") },
+	{ MODKEY,			XK_e,		spawn,		SHCMD("mail-tui; kill -46 $(pidof dwmblocks)") },
 	{ MODKEY|ShiftMask,		XK_e,		spawn,		SHCMD(TERMINAL " -e  abook") },
 	// { MODKEY,			XK_r,		spawn,		SHCMD(TERMINAL " -e xplr") },
 	{ MODKEY|ShiftMask,		XK_r,		spawn,		SHCMD("killall -q btm || st -c sysMon -e btm") },
@@ -398,7 +398,7 @@ static Key keys[] = {
 	{ 0, XF86XK_ScreenSaver,	spawn,		SHCMD("br set 0 && slock & mpc -q pause; MPD_PORT=6600 mpc -q pause; pauseallmpv") },
 	{ 0, XF86XK_WebCam,		spawn,		SHCMD("camtoggle") },
 	// { 0, XF86XK_TaskPane,		spawn,		SHCMD(TERMINAL " -e htop") },
-	// { 0, XF86XK_Mail,		spawn,		SHCMD(TERMINAL " -e zsh -ic 'mail-tui; exit'; kill -46 $(pidof dwmblocks)") },
+	// { 0, XF86XK_Mail,		spawn,		SHCMD("mail-tui; kill -46 $(pidof dwmblocks)") },
 	// { 0, XF86XK_MyComputer,		spawn,		SHCMD(TERMINAL " -e lf /") },
 	/* { 0, XF86XK_Battery,		spawn,		SHCMD("") }, */
 	{ 0, XF86XK_Launch1,		spawn,		SHCMD("xset dpms force off") },
